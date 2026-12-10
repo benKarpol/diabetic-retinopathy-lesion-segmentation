@@ -1,0 +1,139 @@
+{
+  "version": "per_lesion_v1",
+  "base_config": "experiment_config.json",
+  "generated_config_dir": "configs/generated/per_lesion_v1",
+  "output_root": "checkpoints/per_lesion_v1",
+  "best_checkpoint_dir": "checkpoints/standard",
+  "summary_path": "results/per_lesion_v1/summary.json",
+  "stop_on_error": false,
+  "architecture_profiles": {
+    "heavy_unetplusplus": {
+      "name": "smp_unetplusplus",
+      "encoder_name": "efficientnet-b4",
+      "pretrained_encoder": true,
+      "out_channels": 1
+    },
+    "medium_unetplusplus": {
+      "name": "smp_unetplusplus",
+      "encoder_name": "efficientnet-b2",
+      "pretrained_encoder": true,
+      "out_channels": 1
+    },
+    "fast_resnet_unet": {
+      "name": "resnet18_unet",
+      "pretrained_encoder": true,
+      "out_channels": 1
+    }
+  },
+  "previous_best_dice": {
+    "MA": 0.4962,
+    "HE": 0.6796,
+    "EX": 0.6796,
+    "SE": 0.7172,
+    "OD": 0.9598
+  },
+  "lesions": {
+    "MA": {
+      "description": "Microaneurysms: Heavy Unet++ Specialist",
+      "trials": [
+        {
+          "name": "ma_heavy_unetplusplus",
+          "architecture_profile": "heavy_unetplusplus",
+          "optimizer": {"lr": 0.0001},
+          "training": {"epochs": 190, "batch_size": 2, "accumulation_steps": 2, "k_folds": 1},
+          "data": {
+            "lesion_focus_prob": 0.95,
+            "lesion_target_prob": 0.98,
+            "patch_sizes": [128, 256, 512],
+            "patch_size_probs": [0.65, 0.25, 0.10],
+            "patches_per_image": 18,
+            "min_positive_per_class_per_batch": {"MA": 2},
+            "gaussian_noise_prob": 0.1
+          },
+          "loss": {"target_weight": 9.0}
+        }
+      ]
+    },
+    "HE": {
+      "description": "Haemorrhages: Medium Unet++ Specialist",
+      "trials": [
+        {
+          "name": "he_medium_unetplusplus",
+          "architecture_profile": "medium_unetplusplus",
+          "optimizer": {"lr": 0.00012},
+          "training": {"epochs": 220, "batch_size": 2, "accumulation_steps": 2, "k_folds": 1},
+          "data": {
+            "lesion_focus_prob": 0.90,
+            "lesion_target_prob": 0.95,
+            "patch_sizes": [256, 512],
+            "patch_size_probs": [0.40, 0.60],
+            "patches_per_image": 16,
+            "min_positive_per_class_per_batch": {"HE": 2},
+            "gaussian_noise_prob": 0.15
+          },
+          "loss": {"target_weight": 8.5}
+        }
+      ]
+    },
+    "EX": {
+      "description": "Hard Exudates: Medium Unet++ Specialist",
+      "trials": [
+        {
+          "name": "ex_medium_unetplusplus",
+          "architecture_profile": "medium_unetplusplus",
+          "optimizer": {"lr": 0.00015},
+          "training": {"epochs": 240, "batch_size": 2, "accumulation_steps": 2, "k_folds": 1},
+          "data": {
+            "lesion_focus_prob": 0.84,
+            "lesion_target_prob": 0.90,
+            "patch_sizes": [256, 512],
+            "patch_size_probs": [0.35, 0.65],
+            "patches_per_image": 14,
+            "min_positive_per_class_per_batch": {"EX": 1}
+          },
+          "loss": {"target_weight": 7.5}
+        }
+      ]
+    },
+    "SE": {
+      "description": "Soft exudates: Heavy Unet++ Specialist",
+      "trials": [
+        {
+          "name": "se_heavy_unetplusplus",
+          "architecture_profile": "heavy_unetplusplus",
+          "optimizer": {"lr": 0.000115},
+          "training": {"epochs": 190, "batch_size": 2, "accumulation_steps": 2, "k_folds": 1},
+          "data": {
+            "lesion_focus_prob": 0.94,
+            "lesion_target_prob": 0.98,
+            "patch_sizes": [128, 256, 512],
+            "patch_size_probs": [0.62, 0.26, 0.12],
+            "patches_per_image": 18,
+            "min_positive_per_class_per_batch": {"SE": 2}
+          },
+          "loss": {"target_weight": 9.0}
+        }
+      ]
+    },
+    "OD": {
+      "description": "Optic disc: Fast ResNet Specialist",
+      "trials": [
+        {
+          "name": "od_fast_resnet",
+          "architecture_profile": "fast_resnet_unet",
+          "optimizer": {"lr": 0.00018},
+          "training": {"epochs": 280, "batch_size": 2, "accumulation_steps": 2, "k_folds": 1},
+          "data": {
+            "lesion_focus_prob": 0.72,
+            "lesion_target_prob": 0.80,
+            "patch_sizes": [256, 512],
+            "patch_size_probs": [0.20, 0.80],
+            "patches_per_image": 12,
+            "min_positive_per_class_per_batch": {"OD": 1}
+          },
+          "loss": {"target_weight": 4.0}
+        }
+      ]
+    }
+  }
+}

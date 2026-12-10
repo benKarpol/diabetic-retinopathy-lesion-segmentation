@@ -1,0 +1,18 @@
+{
+ "description": "Validation-calibrated per-lesion thresholds and direct-inference sizes of the clean-protocol models (tuned on the 11 validation images only; see thesis_handoff_v3/01_summary/REPORT.md).",
+ "mode": "direct",
+ "threshold_by_channel": {
+  "optic_disc": 0.51,
+  "hard_exudates": 0.3,
+  "soft_exudates": 0.37,
+  "haemorrhages": 0.25,
+  "microaneurysms": 0.31
+ },
+ "input_size_by_channel": {
+  "optic_disc": 512,
+  "hard_exudates": 512,
+  "soft_exudates": 512,
+  "haemorrhages": 640,
+  "microaneurysms": 640
+ }
+}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Diabetic Retinopathy Segmentation and Quantification System"
+authors:
+  - family-names: Karpol
+    given-names: Ben
+date-released: 2026-12-10
+url: "https://github.com/benKarpol/diabetic-retinopathy-lesion-segmentation"
+abstract: >-
+  An academic computer-vision project for multi-target segmentation of retinal
+  fundus images and geometric quantification of lesion masks.

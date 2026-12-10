@@ -1,0 +1,119 @@
+{
+ "lesion": "MA",
+ "name": "MA_clean_s42",
+ "seed": 42,
+ "git": "764dc6b1a823cd01c0b5a654502b6e4d8b6c4264",
+ "device": "mps",
+ "torch": "2.15.0",
+ "split_sha256": "4338e40bfc62ffb7a630b2245b4bcf0e5ca5454c48e9755f69f7e3c9b01e2414",
+ "n_train_usable": 43,
+ "n_train_total": 43,
+ "n_val_usable": 11,
+ "n_val_total": 11,
+ "steps_per_epoch": 22,
+ "batch_size": 2,
+ "micro_batch": 2,
+ "epoch_cap": 190,
+ "max_hours": 10.0,
+ "early_stopping": {
+  "patience": 26,
+  "min_delta": 0.0015
+ },
+ "optimizer": "AdamW betas (0.9,0.999) eps 1e-8 amsgrad False (choice; stored groups show decoupled wd)",
+ "weight_decay": 0.00012,
+ "scheduler": {
+  "type": "CosineAnnealingLR",
+  "eta_min": 8e-07
+ },
+ "scheduler_note": "CosineAnnealingLR T_max=epoch cap (T_max not stored)",
+ "freeze_encoder_epochs": 0,
+ "grad_clip": 0.8,
+ "amp": false,
+ "img_size": 640,
+ "patch_sampling": {
+  "enabled": true,
+  "crop_size": 512,
+  "positive_prob": 0.9,
+  "min_positive_pixels": 4,
+  "max_tries": 16
+ },
+ "sampling": {
+  "enabled": true,
+  "positive_weight": 12.0,
+  "negative_weight": 1.0,
+  "min_positive_pixels": 5
+ },
+ "presence_aux": {},
+ "model": {
+  "architecture": "UnetPlusPlus",
+  "encoder_name": "efficientnet-b4",
+  "encoder_weights": "imagenet",
+  "in_channels": 3,
+  "out_channels": 1,
+  "mode": "lesion_aware",
+  "decoder_attention_type": "scse",
+  "freeze_encoder_epochs": 0,
+  "lesion_refiner_hidden": 24,
+  "lesion_refiner_residual": true
+ },
+ "loss": {
+  "bce_weight": 0.26,
+  "dice_weight": 0.74,
+  "focal_gammas": [
+   3.8
+  ],
+  "focal_alphas": [
+   5.8
+  ],
+  "channel_weights": [
+   12.0
+  ]
+ },
+ "augmentation": {
+  "hflip_p": 0.55,
+  "vflip_p": 0.35,
+  "rotation_deg": 18,
+  "translate": [
+   0.08,
+   0.08
+  ],
+  "scale": [
+   0.92,
+   1.14
+  ],
+  "elastic_alpha": 20.0,
+  "elastic_sigma": 2.8,
+  "elastic_p": 0.08,
+  "perspective_distortion": 0.1,
+  "perspective_p": 0.08,
+  "brightness": 0.16,
+  "contrast": 0.18,
+  "saturation": 0.08,
+  "hue": 0.03,
+  "blur_kernel": 3,
+  "blur_sigma": [
+   0.1,
+   1.0
+  ],
+  "blur_p": 0.2,
+  "noise_std": 0.024,
+  "noise_p": 0.24,
+  "gamma_range": [
+   0.92,
+   1.16
+  ],
+  "gamma_p": 0.12,
+  "erase_scale": [
+   0.006,
+   0.018
+  ],
+  "erase_ratio": [
+   0.8,
+   1.4
+  ],
+  "erase_p": 0.08
+ },
+ "selection": "best epoch by val Dice@0.5 on full non-augmented val images (img_size domain)",
+ "test_folder_accessed": false,
+ "started": "2026-12-09T07:35:13.251772"
+}

@@ -1,0 +1,24 @@
+{
+ "sliding": {
+  "OD": {
+   "threshold": 0.05,
+   "val_macro_dice_at_threshold": 0.0062770911261405
+  },
+  "EX": {
+   "threshold": 0.06,
+   "val_macro_dice_at_threshold": 0.2623681977981964
+  },
+  "SE": {
+   "threshold": 0.1,
+   "val_macro_dice_at_threshold": 0.01813974229447385
+  },
+  "HE": {
+   "threshold": 0.11,
+   "val_macro_dice_at_threshold": 0.06356803638326138
+  },
+  "MA": {
+   "threshold": 0.05,
+   "val_macro_dice_at_threshold": 0.007590591562255011
+  }
+ }
+}

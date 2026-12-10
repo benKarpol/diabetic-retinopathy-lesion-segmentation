@@ -1,0 +1,737 @@
+{
+ "MA": {
+  "file": "MA_best.pt",
+  "top_level_keys": [
+   "epoch",
+   "model_state_dict",
+   "optimizer_state_dict",
+   "scheduler_state_dict",
+   "scaler_state_dict",
+   "best_dice",
+   "config"
+  ],
+  "epoch": 108,
+  "best_dice": 0.4807441234588623,
+  "config": {
+   "experiment": {
+    "name": "suitev8_bestmix_microaneurysms",
+    "description": "Best-of blend: microaneurysms recipe from exp3"
+   },
+   "data": {
+    "image_dir": "src/data/idrid/all_images",
+    "mask_dir": "src/data/idrid/all_masks",
+    "img_size": 640,
+    "val_split": 0.2,
+    "channel_indices": [
+     4
+    ]
+   },
+   "augmentation": {
+    "hflip_p": 0.55,
+    "vflip_p": 0.35,
+    "rotation_deg": 18,
+    "translate": [
+     0.08,
+     0.08
+    ],
+    "scale": [
+     0.92,
+     1.14
+    ],
+    "elastic_alpha": 20.0,
+    "elastic_sigma": 2.8,
+    "elastic_p": 0.08,
+    "perspective_distortion": 0.1,
+    "perspective_p": 0.08,
+    "brightness": 0.16,
+    "contrast": 0.18,
+    "saturation": 0.08,
+    "hue": 0.03,
+    "blur_kernel": 3,
+    "blur_sigma": [
+     0.1,
+     1.0
+    ],
+    "blur_p": 0.2,
+    "noise_std": 0.024,
+    "noise_p": 0.24,
+    "gamma_range": [
+     0.92,
+     1.16
+    ],
+    "gamma_p": 0.12,
+    "erase_scale": [
+     0.006,
+     0.018
+    ],
+    "erase_ratio": [
+     0.8,
+     1.4
+    ],
+    "erase_p": 0.08
+   },
+   "training": {
+    "batch_size": 2,
+    "epochs": 190,
+    "lr": 0.00011,
+    "encoder_lr": 3e-05,
+    "decoder_lr": 0.00011,
+    "weight_decay": 0.00012,
+    "bce_weight": 0.26,
+    "dice_weight": 0.74,
+    "channel_weights": [
+     12.0
+    ],
+    "lesion_aware_loss": {
+     "focal_gammas": [
+      3.8
+     ],
+     "focal_alphas": [
+      5.8
+     ]
+    },
+    "sampling": {
+     "enabled": true,
+     "positive_weight": 12.0,
+     "negative_weight": 1.0,
+     "min_positive_pixels": 5
+    },
+    "patch_sampling": {
+     "enabled": true,
+     "crop_size": 512,
+     "positive_prob": 0.9,
+     "min_positive_pixels": 4,
+     "max_tries": 16
+    },
+    "amp": false,
+    "gradient_clip": 0.8,
+    "early_stopping": {
+     "patience": 26,
+     "min_delta": 0.0015
+    }
+   },
+   "model": {
+    "architecture": "UnetPlusPlus",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": "imagenet",
+    "in_channels": 3,
+    "out_channels": 1,
+    "mode": "lesion_aware",
+    "decoder_attention_type": "scse",
+    "freeze_encoder_epochs": 0,
+    "lesion_refiner_hidden": 24,
+    "lesion_refiner_residual": true
+   },
+   "scheduler": {
+    "type": "CosineAnnealingLR",
+    "eta_min": 8e-07
+   },
+   "production": {
+    "auto_promote_on_best": false
+   },
+   "checkpoint": {
+    "save_dir": "checkpoints/single_channel_suite_v8/microaneurysms",
+    "save_every": 10
+   },
+   "visualization": {
+    "save_dir": "runs/single_channel_suite_v8",
+    "save_every": 10,
+    "num_samples": 4
+   },
+   "logging": {
+    "tensorboard": true,
+    "print_every": 10
+   }
+  },
+  "optimizer_class_hint": "AdamW-style keys: decoupled_weight_decay present",
+  "n_param_groups": 2,
+  "param_group_lrs": [
+   1.205041076731744e-05,
+   4.28734539654474e-05
+  ],
+  "has_image_ids": false
+ },
+ "HE": {
+  "file": "HA_best.pt",
+  "top_level_keys": [
+   "epoch",
+   "model_state_dict",
+   "optimizer_state_dict",
+   "scheduler_state_dict",
+   "scaler_state_dict",
+   "best_dice",
+   "config"
+  ],
+  "epoch": 46,
+  "best_dice": 0.5467770099639893,
+  "config": {
+   "experiment": {
+    "name": "suitev8_bestmix_haemorrhages",
+    "description": "Best-of blend: haemorrhages recipe from exp4"
+   },
+   "data": {
+    "image_dir": "src/data/idrid/all_images",
+    "mask_dir": "src/data/idrid/all_masks",
+    "img_size": 640,
+    "val_split": 0.2,
+    "channel_indices": [
+     3
+    ]
+   },
+   "augmentation": {
+    "hflip_p": 0.5,
+    "vflip_p": 0.35,
+    "rotation_deg": 20,
+    "translate": [
+     0.08,
+     0.08
+    ],
+    "scale": [
+     0.92,
+     1.16
+    ],
+    "elastic_alpha": 24.0,
+    "elastic_sigma": 3.0,
+    "elastic_p": 0.1,
+    "perspective_distortion": 0.12,
+    "perspective_p": 0.08,
+    "brightness": 0.18,
+    "contrast": 0.2,
+    "saturation": 0.1,
+    "hue": 0.035,
+    "blur_kernel": 3,
+    "blur_sigma": [
+     0.1,
+     1.1
+    ],
+    "blur_p": 0.18,
+    "noise_std": 0.02,
+    "noise_p": 0.22,
+    "gamma_range": [
+     0.9,
+     1.18
+    ],
+    "gamma_p": 0.14,
+    "erase_scale": [
+     0.008,
+     0.022
+    ],
+    "erase_ratio": [
+     0.8,
+     1.5
+    ],
+    "erase_p": 0.1
+   },
+   "training": {
+    "batch_size": 2,
+    "epochs": 210,
+    "lr": 0.000115,
+    "encoder_lr": 3.2e-05,
+    "decoder_lr": 0.000115,
+    "weight_decay": 0.00011,
+    "bce_weight": 0.3,
+    "dice_weight": 0.7,
+    "channel_weights": [
+     6.4
+    ],
+    "lesion_aware_loss": {
+     "focal_gammas": [
+      2.9
+     ],
+     "focal_alphas": [
+      3.4
+     ]
+    },
+    "sampling": {
+     "enabled": true,
+     "positive_weight": 8.0,
+     "negative_weight": 1.0,
+     "min_positive_pixels": 8
+    },
+    "patch_sampling": {
+     "enabled": true,
+     "crop_size": 512,
+     "positive_prob": 0.82,
+     "min_positive_pixels": 6,
+     "max_tries": 14
+    },
+    "presence_auxiliary": {
+     "enabled": true,
+     "weight": 0.18
+    },
+    "amp": false,
+    "gradient_clip": 0.8,
+    "early_stopping": {
+     "patience": 28,
+     "min_delta": 0.0012
+    }
+   },
+   "model": {
+    "architecture": "UnetPlusPlus",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": "imagenet",
+    "in_channels": 3,
+    "out_channels": 1,
+    "mode": "lesion_attention",
+    "decoder_attention_type": "scse",
+    "attention_hidden": 24,
+    "enable_presence_head": true,
+    "presence_head_hidden": 32,
+    "freeze_encoder_epochs": 0
+   },
+   "scheduler": {
+    "type": "CosineAnnealingLR",
+    "eta_min": 8e-07
+   },
+   "checkpoint": {
+    "save_dir": "checkpoints/single_channel_suite_v8/haemorrhages",
+    "save_every": 10
+   },
+   "visualization": {
+    "save_dir": "runs/single_channel_suite_v8",
+    "save_every": 10,
+    "num_samples": 4
+   },
+   "logging": {
+    "tensorboard": true,
+    "print_every": 10
+   }
+  },
+  "optimizer_class_hint": "AdamW-style keys: decoupled_weight_decay present",
+  "n_param_groups": 2,
+  "param_group_lrs": [
+   2.830014132105136e-05,
+   0.00010145756855333541
+  ],
+  "has_image_ids": false
+ },
+ "EX": {
+  "file": "HE_best.pt",
+  "top_level_keys": [
+   "epoch",
+   "model_state_dict",
+   "optimizer_state_dict",
+   "scheduler_state_dict",
+   "scaler_state_dict",
+   "best_dice",
+   "config"
+  ],
+  "epoch": 279,
+  "best_dice": 0.6796432137489319,
+  "config": {
+   "experiment": {
+    "name": "suitev8_bestmix_hard_exudates",
+    "description": "Best-of blend: hard_exudates recipe from exp1"
+   },
+   "data": {
+    "image_dir": "src/data/idrid/all_images",
+    "mask_dir": "src/data/idrid/all_masks",
+    "img_size": 512,
+    "val_split": 0.2,
+    "channel_indices": [
+     1
+    ]
+   },
+   "augmentation": {
+    "hflip_p": 0.5,
+    "vflip_p": 0.4,
+    "rotation_deg": 50,
+    "translate": [
+     0.12,
+     0.12
+    ],
+    "scale": [
+     0.8,
+     1.2
+    ],
+    "elastic_alpha": 55.0,
+    "elastic_sigma": 6.0,
+    "elastic_p": 0.35,
+    "perspective_distortion": 0.3,
+    "perspective_p": 0.22,
+    "brightness": 0.35,
+    "contrast": 0.35,
+    "saturation": 0.25,
+    "hue": 0.08,
+    "blur_kernel": 3,
+    "blur_sigma": [
+     0.1,
+     1.8
+    ],
+    "blur_p": 0.25,
+    "noise_std": 0.035,
+    "noise_p": 0.35,
+    "gamma_range": [
+     0.75,
+     1.3
+    ],
+    "gamma_p": 0.35,
+    "erase_scale": [
+     0.02,
+     0.06
+    ],
+    "erase_ratio": [
+     0.4,
+     2.2
+    ],
+    "erase_p": 0.35
+   },
+   "training": {
+    "batch_size": 4,
+    "epochs": 280,
+    "lr": 0.00018,
+    "encoder_lr": 4e-05,
+    "decoder_lr": 0.00018,
+    "weight_decay": 8e-05,
+    "bce_weight": 0.42,
+    "dice_weight": 0.58,
+    "channel_weights": [
+     4.2
+    ],
+    "lesion_aware_loss": {
+     "focal_gammas": [
+      2.3
+     ],
+     "focal_alphas": [
+      2.2
+     ]
+    },
+    "amp": false,
+    "gradient_clip": 0.8,
+    "early_stopping": {
+     "patience": 65,
+     "min_delta": 0.0004
+    }
+   },
+   "model": {
+    "architecture": "UnetPlusPlus",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": "imagenet",
+    "in_channels": 3,
+    "out_channels": 1,
+    "mode": "lesion_aware",
+    "decoder_attention_type": "scse",
+    "freeze_encoder_epochs": 8,
+    "lesion_refiner_hidden": 24,
+    "lesion_refiner_residual": true
+   },
+   "scheduler": {
+    "type": "CosineAnnealingWarmRestarts",
+    "T_0": 20,
+    "T_mult": 2,
+    "eta_min": 8e-07
+   },
+   "production": {
+    "auto_promote_on_best": false
+   },
+   "checkpoint": {
+    "save_dir": "checkpoints/single_channel_suite_v8/hard_exudates",
+    "save_every": 10
+   },
+   "visualization": {
+    "save_dir": "runs/single_channel_suite_v8",
+    "save_every": 10,
+    "num_samples": 4
+   },
+   "logging": {
+    "tensorboard": true,
+    "print_every": 10
+   }
+  },
+  "optimizer_class_hint": "AdamW-style keys: decoupled_weight_decay present",
+  "n_param_groups": 2,
+  "param_group_lrs": [
+   2.29196116277878e-06,
+   7.6203938869887085e-06
+  ],
+  "has_image_ids": false
+ },
+ "SE": {
+  "file": "SE_best.pt",
+  "top_level_keys": [
+   "epoch",
+   "model_state_dict",
+   "optimizer_state_dict",
+   "scheduler_state_dict",
+   "scaler_state_dict",
+   "best_dice",
+   "config"
+  ],
+  "epoch": 60,
+  "best_dice": 0.6904720067977905,
+  "config": {
+   "experiment": {
+    "name": "suitev4_single_channel_soft_exudates",
+    "description": "Rebuilt exp4 soft exudates with lesion attention"
+   },
+   "data": {
+    "image_dir": "src/data/idrid/all_images",
+    "mask_dir": "src/data/idrid/all_masks",
+    "img_size": 512,
+    "val_split": 0.2,
+    "channel_indices": [
+     2
+    ]
+   },
+   "augmentation": {
+    "hflip_p": 0.45,
+    "vflip_p": 0.25,
+    "rotation_deg": 20,
+    "translate": [
+     0.08,
+     0.08
+    ],
+    "scale": [
+     0.92,
+     1.12
+    ],
+    "elastic_alpha": 30.0,
+    "elastic_sigma": 3.5,
+    "elastic_p": 0.1,
+    "perspective_distortion": 0.12,
+    "perspective_p": 0.08,
+    "brightness": 0.16,
+    "contrast": 0.18,
+    "saturation": 0.12,
+    "hue": 0.035,
+    "blur_kernel": 3,
+    "blur_sigma": [
+     0.1,
+     1.1
+    ],
+    "blur_p": 0.12,
+    "noise_std": 0.018,
+    "noise_p": 0.16,
+    "gamma_range": [
+     0.9,
+     1.15
+    ],
+    "gamma_p": 0.12,
+    "erase_scale": [
+     0.01,
+     0.028
+    ],
+    "erase_ratio": [
+     0.8,
+     1.5
+    ],
+    "erase_p": 0.08
+   },
+   "training": {
+    "batch_size": 4,
+    "epochs": 180,
+    "lr": 0.00012,
+    "encoder_lr": 3.4e-05,
+    "decoder_lr": 0.00012,
+    "weight_decay": 9e-05,
+    "bce_weight": 0.34,
+    "dice_weight": 0.66,
+    "channel_weights": [
+     3.8
+    ],
+    "lesion_aware_loss": {
+     "focal_gammas": [
+      1.7
+     ],
+     "focal_alphas": [
+      1.4
+     ]
+    },
+    "sampling": {
+     "enabled": true,
+     "positive_weight": 2.1,
+     "negative_weight": 1.0,
+     "min_positive_pixels": 18
+    },
+    "presence_auxiliary": {
+     "enabled": true,
+     "weight": 0.12
+    },
+    "amp": false,
+    "gradient_clip": 0.8,
+    "early_stopping": {
+     "patience": 24,
+     "min_delta": 0.001
+    }
+   },
+   "model": {
+    "architecture": "UnetPlusPlus",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": "imagenet",
+    "in_channels": 3,
+    "out_channels": 1,
+    "mode": "lesion_attention",
+    "decoder_attention_type": "scse",
+    "attention_hidden": 24,
+    "enable_presence_head": true,
+    "presence_head_hidden": 32,
+    "freeze_encoder_epochs": 1
+   },
+   "scheduler": {
+    "type": "CosineAnnealingLR",
+    "eta_min": 8e-07
+   },
+   "checkpoint": {
+    "save_dir": "checkpoints/single_channel_suite_v4/soft_exudates",
+    "save_every": 10
+   },
+   "visualization": {
+    "save_dir": "runs/single_channel_suite_v4",
+    "save_every": 10,
+    "num_samples": 4
+   },
+   "logging": {
+    "tensorboard": true,
+    "print_every": 10
+   }
+  },
+  "optimizer_class_hint": "AdamW-style keys: decoupled_weight_decay present",
+  "n_param_groups": 2,
+  "param_group_lrs": [
+   2.5447839696089196e-05,
+   8.92946533666817e-05
+  ],
+  "has_image_ids": false
+ },
+ "OD": {
+  "file": "OD_best.pt",
+  "top_level_keys": [
+   "epoch",
+   "model_state_dict",
+   "optimizer_state_dict",
+   "scheduler_state_dict",
+   "scaler_state_dict",
+   "best_dice",
+   "config"
+  ],
+  "epoch": 251,
+  "best_dice": 0.959796130657196,
+  "config": {
+   "experiment": {
+    "name": "suitev8_bestmix_optic_disc",
+    "description": "Best-of blend: optic_disc recipe from exp1"
+   },
+   "data": {
+    "image_dir": "src/data/idrid/all_images",
+    "mask_dir": "src/data/idrid/all_masks",
+    "img_size": 512,
+    "val_split": 0.2,
+    "channel_indices": [
+     0
+    ]
+   },
+   "augmentation": {
+    "hflip_p": 0.5,
+    "vflip_p": 0.4,
+    "rotation_deg": 50,
+    "translate": [
+     0.12,
+     0.12
+    ],
+    "scale": [
+     0.8,
+     1.2
+    ],
+    "elastic_alpha": 55.0,
+    "elastic_sigma": 6.0,
+    "elastic_p": 0.35,
+    "perspective_distortion": 0.3,
+    "perspective_p": 0.22,
+    "brightness": 0.35,
+    "contrast": 0.35,
+    "saturation": 0.25,
+    "hue": 0.08,
+    "blur_kernel": 3,
+    "blur_sigma": [
+     0.1,
+     1.8
+    ],
+    "blur_p": 0.25,
+    "noise_std": 0.035,
+    "noise_p": 0.35,
+    "gamma_range": [
+     0.75,
+     1.3
+    ],
+    "gamma_p": 0.35,
+    "erase_scale": [
+     0.02,
+     0.06
+    ],
+    "erase_ratio": [
+     0.4,
+     2.2
+    ],
+    "erase_p": 0.35
+   },
+   "training": {
+    "batch_size": 4,
+    "epochs": 280,
+    "lr": 0.00018,
+    "encoder_lr": 4e-05,
+    "decoder_lr": 0.00018,
+    "weight_decay": 8e-05,
+    "bce_weight": 0.42,
+    "dice_weight": 0.58,
+    "channel_weights": [
+     1.0
+    ],
+    "lesion_aware_loss": {
+     "focal_gammas": [
+      1.4
+     ],
+     "focal_alphas": [
+      0.75
+     ]
+    },
+    "amp": false,
+    "gradient_clip": 0.8,
+    "early_stopping": {
+     "patience": 65,
+     "min_delta": 0.0004
+    }
+   },
+   "model": {
+    "architecture": "UnetPlusPlus",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": "imagenet",
+    "in_channels": 3,
+    "out_channels": 1,
+    "mode": "lesion_aware",
+    "decoder_attention_type": "scse",
+    "freeze_encoder_epochs": 8,
+    "lesion_refiner_hidden": 24,
+    "lesion_refiner_residual": true
+   },
+   "scheduler": {
+    "type": "CosineAnnealingWarmRestarts",
+    "T_0": 20,
+    "T_mult": 2,
+    "eta_min": 8e-07
+   },
+   "production": {
+    "auto_promote_on_best": false
+   },
+   "checkpoint": {
+    "save_dir": "checkpoints/single_channel_suite_v8/optic_disc",
+    "save_every": 10
+   },
+   "visualization": {
+    "save_dir": "runs/single_channel_suite_v8",
+    "save_every": 10,
+    "num_samples": 4
+   },
+   "logging": {
+    "tensorboard": true,
+    "print_every": 10
+   }
+  },
+  "optimizer_class_hint": "AdamW-style keys: decoupled_weight_decay present",
+  "n_param_groups": 2,
+  "param_group_lrs": [
+   8.87940905506753e-06,
+   3.773444139459442e-05
+  ],
+  "has_image_ids": false
+ }
+}

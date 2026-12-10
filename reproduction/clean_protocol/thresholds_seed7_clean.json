@@ -1,0 +1,26 @@
+{
+ "direct": {
+  "EX": {
+   "threshold": 0.12,
+   "val_macro_dice_at_threshold": 0.6175949640473605,
+   "val_macro_dice_at_0.5": 0.5823898787856577,
+   "n_val_images": 11,
+   "inference_size": 512,
+   "source_checkpoint": "EX_clean_s7.pt"
+  },
+  "SE": {
+   "threshold": 0.05,
+   "val_macro_dice_at_threshold": 0.5401522314810876,
+   "val_macro_dice_at_0.5": 0.5149637944995273,
+   "n_val_images": 4,
+   "inference_size": 512,
+   "source_checkpoint": "SE_clean_s7.pt"
+  }
+ },
+ "meta": {
+  "split_sha256": "4338e40bfc62ffb7a630b2245b4bcf0e5ca5454c48e9755f69f7e3c9b01e2414",
+  "tuned_on": "11 validation images only",
+  "test_folder_opened": false,
+  "written": "2026-12-10T08:40:00"
+ }
+}

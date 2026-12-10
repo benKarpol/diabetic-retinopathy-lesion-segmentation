@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ system_name }} - Research Prototype</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ asset_version }}">
+</head>
+<body>
+    <div class="research-banner" id="researchBanner" role="note">Research prototype &mdash; not a medical device. Not for clinical diagnosis or treatment.</div>
+    <div class="shell">
+        <div class="topbar">
+            <h1 class="brand-title">{{ system_name }}</h1>
+            <div class="top-meta">Last update: {{ last_update }}</div>
+            <button class="help-link" data-help-screen="active" type="button">Help</button>
+        </div>
+
+        <section class="panel" id="overviewScreen">
+            <div class="meta-strip">
+                <div>System: {{ system_name }}</div>
+                <div>Last update: {{ last_update }}</div>
+            </div>
+            <div class="overview-grid">
+                <article class="card">
+                    <h2>Overview</h2>
+                    <p>This platform supports diabetic retinopathy lesion segmentation and quantification for research.</p>
+                    <ul>
+                        <li>Model development workflow for training and validation.</li>
+                        <li>Research image analysis and report generation.</li>
+                    </ul>
+                    <p class="small">Privacy: Uploaded images are processed for this request and deleted afterward; patient data is not persisted. This research prototype is not an approved medical device and is not for clinical diagnosis or treatment.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Login</h3>
+                    <div class="fields">
+                        <div>
+                            <label for="username">Username</label>
+                            <input id="username" type="text" placeholder="Enter username" />
+                        </div>
+
+                        <div>
+                            <label for="password">Password</label>
+                            <input id="password" type="password" placeholder="Enter password" />
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+                            <input id="isAdmin" type="checkbox" />
+                            <label for="isAdmin" style="margin:0;">Login as admin</label>
+                        </div>
+
+                        <button class="btn" id="loginBtn" type="button">Enter Workspace</button>
+                    </div>
+                    <div class="status note show" id="loginHint">Sign in with your assigned account role to continue.</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="hidden" id="workspaceShell">
+            <div class="tabs" id="tabs">
+                <button class="tab active" data-tab="train" type="button">Train + Validation</button>
+                <button class="tab" data-tab="test" type="button">Test</button>
+            </div>
+
+            <section class="screen" id="trainScreen">
+                <div class="meta-strip">
+                    <div>System: {{ system_name }}</div>
+                    <div>Last update: {{ last_update }}</div>
+                </div>
+                <h2>Train + Validation</h2>
+                <div class="card" id="trainAccessCard">
+                    <div class="fields">
+                        <div>
+                            <label for="datasetS3Uri">Dataset S3 URI</label>
+                            <input id="datasetS3Uri" type="text" placeholder="s3://bucket/path/to/dataset" />
+                        </div>
+                        <div class="two-col">
+                            <div>
+                                <label for="labelsS3Uri">Labels S3 URI (optional)</label>
+                                <input id="labelsS3Uri" type="text" placeholder="s3://bucket/path/to/labels" />
+                            </div>
+                            <div>
+                                <label for="splitManifestS3Uri">Split Manifest S3 URI (optional)</label>
+                                <input id="splitManifestS3Uri" type="text" placeholder="s3://bucket/path/splits.json" />
+                            </div>
+                        </div>
+                        <div class="two-col">
+                            <div>
+                                <label for="trainAwsRegion">AWS Region</label>
+                                <input id="trainAwsRegion" type="text" placeholder="eu-west-1" />
+                            </div>
+                            <div>
+                                <label for="trainJobName">Job Name (optional)</label>
+                                <input id="trainJobName" type="text" placeholder="dr_lesion_training" />
+                            </div>
+                        </div>
+                        <div>
+                            <label for="validationCheckpointS3Uri">Validation Checkpoint S3 URI (optional)</label>
+                            <input id="validationCheckpointS3Uri" type="text" placeholder="s3://bucket/path/checkpoint.pt" />
+                        </div>
+                        <h3>Hyperparameters</h3>
+                        <div class="small">Defaults are neutral starting values; the evaluated specialists used per-lesion settings (batch 2&ndash;4, up to 180&ndash;280 epochs, encoder/decoder learning rates ~3e-5/1e-4).</div>
+                        <div class="three-col">
+                            <div><label for="hpEpochs">Epochs</label><input id="hpEpochs" type="number" value="200" min="1" /></div>
+                            <div><label for="hpBatch">Batch size</label><input id="hpBatch" type="number" value="4" min="1" /></div>
+                            <div><label for="hpLr">Learning rate</label><input id="hpLr" type="number" value="0.0001" step="0.00001" min="0" /></div>
+                            <div><label for="hpLoss">Loss</label><select id="hpLoss"><option>Focal + Dice</option><option>BCE + Dice</option><option>Focal</option><option>Combined (BCE + Dice)</option></select></div>
+                            <div><label for="hpBackbone">Architecture / encoder / decoder attention</label><select id="hpBackbone"><option value="UNet++/efficientnet-b4/scSE" selected>UNet++ / efficientnet-b4 / scSE (evaluated model)</option><option value="DeepLabV3+">DeepLabV3+ (experimental)</option></select></div>
+                            <div><label for="hpThreshold">Threshold override (blank = per-lesion validation thresholds)</label><input id="hpThreshold" type="number" value="" placeholder="per-lesion (validation-tuned)" step="0.01" min="0" max="1" /></div>
+                        </div>
+                        <h4 style="margin-top:12px;">Per-lesion model selection (optional)</h4>
+                        <div class="three-col" id="perChannelModelPanel">
+                            <div><label for="model_optic_disc">Optic Disc</label><select id="model_optic_disc"><option value="">(use ensemble/default)</option></select></div>
+                            <div><label for="model_hard_exudates">Hard Exudates</label><select id="model_hard_exudates"><option value="">(use ensemble/default)</option></select></div>
+                            <div><label for="model_soft_exudates">Soft Exudates</label><select id="model_soft_exudates"><option value="">(use ensemble/default)</option></select></div>
+                            <div><label for="model_haemorrhages">Haemorrhages</label><select id="model_haemorrhages"><option value="">(use ensemble/default)</option></select></div>
+                            <div><label for="model_microaneurysms">Microaneurysms</label><select id="model_microaneurysms"><option value="">(use ensemble/default)</option></select></div>
+                        </div>
+                        <div class="two-col">
+                            <button class="btn" id="runTrainBtn" type="button">Run Training</button>
+                            <button class="btn btn-secondary" id="runValBtn" type="button">Run Validation</button>
+                        </div>
+                        <div>
+                            <label for="trainNotes">Notes (optional)</label>
+                            <textarea id="trainNotes" placeholder="Notes for this run (experiment name, description, dataset notes)..." rows="2"></textarea>
+                            <label for="trainLog">Execution log</label>
+                            <textarea id="trainLog" readonly>Waiting for admin action...</textarea>
+                            <div class="train-progress" id="trainProgressShell" style="margin-top: 12px; display:none;">
+                                <label for="trainProgressBar">Training progress</label>
+                                <div style="background:#e6e6e6; border-radius:6px; overflow:hidden; height:14px;">
+                                    <div id="trainProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg,#4f46e5,#06b6d4);"></div>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:12px; color:#374151;">
+                                    <div id="trainEpochStatus">Epoch 0 / 0</div>
+                                    <div id="trainMetricsSummary">Val Dice: - | Val Loss: -</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status" id="trainStatus"></div>
+                </div>
+            </section>
+
+            <section class="screen hidden" id="testScreen">
+                <div class="meta-strip">
+                    <div>System: {{ system_name }}</div>
+                    <div>Last update: {{ last_update }}</div>
+                </div>
+                <h2>Research Image Analysis</h2>
+                <div class="card">
+                    <p class="small">Uploaded images are deleted after processing. This research prototype is not an approved medical device and must not be used for clinical diagnosis or treatment.</p>
+                    <div class="three-col">
+                        <div><label for="patientName">Patient name</label><input id="patientName" type="text" value="Demo Patient (fictitious)" /></div>
+                        <div><label for="patientId">Patient ID</label><input id="patientId" type="text" value="DEMO-0001" /></div>
+                        <div><label for="patientAge">Age</label><input id="patientAge" type="number" min="0" value="55" /></div>
+                        <div><label for="patientSex">Sex</label><select id="patientSex"><option value="" selected>Select</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+                        <div><label for="doctorName">Doctor name</label><input id="doctorName" type="text" value="Demo Clinician (fictitious)" /></div>
+                        <div><label for="examDate">Exam date</label><input id="examDate" type="date" /></div>
+                    </div>
+
+                    <div class="two-col" style="margin-top: 12px;">
+                        <div>
+                            <label for="newDataFile">Upload new data (image)</label>
+                            <input id="newDataFile" type="file" accept="image/*" />
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 12px;">
+                        <button class="btn" id="runTestBtn" type="button">Run</button>
+                    </div>
+                    <div class="status" id="testStatus"></div>
+                </div>
+
+                <div class="card" id="resultCard" style="margin-top: 12px; display: none;">
+                    <h3>Result</h3>
+                    <div class="small" id="resultHeaderText"></div>
+                    <div class="two-col" style="margin-top: 10px;">
+                        <div>
+                            <label for="visualModeSelect">Display type</label>
+                            <select id="visualModeSelect">
+                                <option value="overlay" selected>Overlay on original</option>
+                                <option value="mask">Mask only</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="margin-bottom: 8px;">Layers to show</label>
+                            <div class="layer-select-panel" id="layerSelectPanel">
+                                <label class="layer-item layer-all"><input type="checkbox" id="showAllLayers" checked> All layers</label>
+                                <label class="layer-item"><input type="checkbox" class="layer-toggle" value="optic_disc" checked><span class="layer-chip chip-od"></span> Optic Disc</label>
+                                <label class="layer-item"><input type="checkbox" class="layer-toggle" value="hard_exudates" checked><span class="layer-chip chip-he"></span> Hard Exudates</label>
+                                <label class="layer-item"><input type="checkbox" class="layer-toggle" value="soft_exudates" checked><span class="layer-chip chip-se"></span> Soft Exudates</label>
+                                <label class="layer-item"><input type="checkbox" class="layer-toggle" value="haemorrhages" checked><span class="layer-chip chip-hm"></span> Haemorrhages</label>
+                                <label class="layer-item"><input type="checkbox" class="layer-toggle" value="microaneurysms" checked><span class="layer-chip chip-ma"></span> Microaneurysms</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-shell">
+                        <div class="preview" id="resultPreview">No image result yet.</div>
+                        <div>
+                            <h4 style="margin: 0 0 8px;">Clinical Details</h4>
+                            <div class="small research-note" id="measurementNote">Physical measurements are approximate: scale is calibrated from the optic-disc diameter assuming 1.8&nbsp;mm. Fovea/zone output is a heuristic and has not been validated against fovea annotations.</div>
+                            <div class="small" id="clinicalDetails"></div>
+                            <table class="table" id="lesionTable">
+                                <thead>
+                                    <tr>
+                                        <th>Lesion</th>
+                                        <th>Count</th>
+                                        <th>Area mm2</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                            <button class="btn btn-secondary" id="downloadPdfBtn" type="button" style="margin-top: 10px; width: 100%;">Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+    </div>
+
+    <div class="overlay" id="screenHelpModal">
+        <div class="spinner-box" style="width: min(720px, 100%); text-align: left;">
+            <h3 id="screenHelpTitle" style="margin: 0 0 10px;">Screen Help</h3>
+            <div id="screenHelpBody" class="small" style="line-height: 1.65; color: #1f2937;"></div>
+            <div style="margin-top: 14px; text-align: right;">
+                <button class="btn" id="closeScreenHelpBtn" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="busyOverlay">
+        <div class="spinner-box">
+            <div class="loader"></div>
+            <h3 style="margin: 0 0 6px;">Processing request</h3>
+            <div class="small">Please wait while the backend completes this step.</div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}?v={{ asset_version }}"></script>
+</body>
+</html>
+

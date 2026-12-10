@@ -1,0 +1,103 @@
+{
+  "model": {
+    "name": "resnet18_unet",
+    "in_channels": 3,
+    "out_channels": 5,
+    "dropout": 0.3,
+    "pretrained_encoder": true,
+    "filters": [7, 14, 28, 56],
+    "use_mwpm": true,
+    "use_cam": true,
+    "use_dual_encoder": false,
+    "dual_encoder_input": "green",
+    "use_lesion_aware_block": true,
+    "use_imagenet_stem_init": true,
+    "target_params_million": 11.0,
+    "target_inference_ms_range": [60.0, 120.0]
+  },
+  "architecture_profiles": {
+    "mwpm_cam_lightweight": {
+      "filters": [7, 14, 28, 56],
+      "use_mwpm": true,
+      "use_cam": true,
+      "use_dual_encoder": false,
+      "use_lesion_aware_block": true
+    },
+    "tedr_ynet_dual_encoder": {
+      "filters": [8, 16, 32, 64],
+      "use_mwpm": true,
+      "use_cam": true,
+      "use_dual_encoder": true,
+      "dual_encoder_input": "green",
+      "use_lesion_aware_block": true
+    }
+  },
+  "data": {
+    "patch_size": 512,
+    "patch_sizes": [128, 256, 512],
+    "patch_size_probs": [0.55, 0.3, 0.15],
+    "patches_per_image": 16,
+    "resize_eval_to_patch": false,
+    "use_sliding_window_eval": true,
+    "sliding_window_size": 512,
+    "sliding_window_overlap": 0.5,
+    "val_ratio": 0.2,
+    "lesion_focus_prob": 0.85,
+    "lesion_target_prob": 0.9,
+    "lesion_target_classes": ["MA", "HE", "EX", "SE"],
+    "lesion_target_class_probs": [0.2, 0.25, 0.3, 0.25],
+    "min_positive_per_class_per_batch": {
+      "MA": 1,
+      "HE": 1,
+      "EX": 1,
+      "SE": 1
+    }
+  },
+  "preprocessing": {
+    "roi_threshold": 12,
+    "apply_clahe": true,
+    "clahe_clip_limit": 2.0,
+    "clahe_grid_size": 8
+  },
+  "augmentation": {
+    "rotation_range": [-15.0, 15.0],
+    "scale_range": [0.85, 1.15],
+    "gaussian_noise_sigma": 0.01,
+    "gaussian_noise_prob": 0.5,
+    "horizontal_flip_prob": 0.5,
+    "vertical_flip_prob": 0.5,
+    "small_lesion_patch_prob": 0.7,
+    "small_patch_max_size": 256
+  },
+  "training": {
+    "epochs": 200,
+    "k_folds": 5,
+    "metric_for_best": "lesion_dice",
+    "batch_size": 8,
+    "num_workers": 0,
+    "require_gpu": true,
+    "seed": 42,
+    "save_dir": "checkpoints"
+  },
+  "optimizer": {
+    "name": "adam",
+    "lr": 1e-4
+  },
+  "scheduler": {
+    "name": "cosine"
+  },
+  "loss": {
+    "dice_weight": 1.0,
+    "focal_weight": 1.0,
+    "bce_weight": 0.25,
+    "class_weights": [4.0, 4.0, 5.0, 5.0, 0.4],
+    "focal_alpha": [0.9, 0.9, 0.92, 0.92, 0.5],
+    "focal_gamma": [2.2, 2.2, 2.3, 2.3, 1.5]
+  },
+  "search": {
+    "harmony_search": {
+      "enabled": false,
+      "note": "Placeholder for future automated hyperparameter search"
+    }
+  }
+}

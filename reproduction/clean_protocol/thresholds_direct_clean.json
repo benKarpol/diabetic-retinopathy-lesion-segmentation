@@ -1,0 +1,10 @@
+{
+ "threshold_by_channel": {
+  "optic_disc": 0.51,
+  "hard_exudates": 0.3,
+  "soft_exudates": 0.37,
+  "haemorrhages": 0.25,
+  "microaneurysms": 0.31
+ },
+ "source": "thresholds_clean.json (validation only)"
+}

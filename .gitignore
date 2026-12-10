@@ -1,0 +1,35 @@
+# Model weights (released as GitHub release assets; see scripts/download_weights.py)
+*.pt
+*.pth
+*.ckpt
+
+# Dataset (not redistributed; see data/README.md)
+data/*
+!data/README.md
+
+# Generated outputs
+outputs/
+reproduction/clean_protocol/ckpt/
+reproduction/clean_protocol/ckpt_best/
+reproduction/clean_protocol/ckpt_best_s7/
+reproduction/clean_protocol/data
+reproduction/clean_protocol/results_clean/
+reproduction/clean_protocol/results_clean_sliding/
+reproduction/clean_protocol/logs/
+reproduction/clean_protocol/ablation/
+uploads/
+training_requests/
+configs/generated/
+services/training_service/configs/generated/
+services/training_service/checkpoints/
+
+# Python / local
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+*.code-workspace
